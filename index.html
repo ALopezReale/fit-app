@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-AR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Forja · Gym</title>
+  <meta name="description" content="Rutinas de gimnasio, temporizador, progreso y rachas. Funciona sin conexión y guarda todo en tu teléfono.">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Forja">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css?v=1.0.0">
+  <script>
+    // Aplica tema y color antes de pintar (evita parpadeo)
+    try {
+      var l = JSON.parse(localStorage.getItem('forja_look') || '{}');
+      if (l.theme) document.documentElement.dataset.theme = l.theme;
+      if (l.c) { document.documentElement.style.setProperty('--accent', l.c); document.documentElement.style.setProperty('--chord', l.c2); }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="app"><div class="empty">Cargando…</div></div>
+  <noscript>Esta aplicación necesita JavaScript.</noscript>
+  <script type="module" src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
